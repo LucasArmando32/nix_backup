@@ -9,7 +9,7 @@
       # You might need to adjust the user variable here if needed
       trusted-users = [
         "@admin"
-        "franco"
+        "lucas"
       ];
       substituters = [
         "https://nix-community.cachix.org"

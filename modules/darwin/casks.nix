@@ -3,7 +3,7 @@ _:
 [
   # Development Tools
   ## Virtualization (Docker, K8s, etc)
-  "orbstack"
+  "docker-desktop"
   ## Terminal
   "wezterm"
   ## Development
@@ -17,4 +17,5 @@ _:
 
   # Desktop/Windows management
   "rectangle"
+  "raycast"
 ]

@@ -116,6 +116,9 @@
             inherit username email fullName;
           };
           modules = [
+            {
+              nixpkgs.config.allowUnfree = true;
+            }
             home-manager.darwinModules.home-manager
             nix-homebrew.darwinModules.nix-homebrew
             {

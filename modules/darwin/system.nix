@@ -6,6 +6,8 @@
 {
   security.pam.services.sudo_local.touchIdAuth = true;
 
+  networking.applicationFirewall.enable = true;
+
   system = {
     defaults = {
       NSGlobalDomain = {
@@ -28,6 +30,7 @@
 
       finder = {
         _FXShowPosixPathInTitle = true;
+        FXPreferredViewStyle = "icnv"; # Symbolansicht (Raster) als Standard
       };
 
       trackpad = {

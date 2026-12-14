@@ -25,10 +25,15 @@ with pkgs;
 
   # Software development
   zed-editor
+  vscode
+  #micromamba
 
   # K8s
   kubectl
   kubernetes-helm
+  k9s
+  kind
+  minikube
   # Nix LSP
   nil
   nixfmt-rfc-style

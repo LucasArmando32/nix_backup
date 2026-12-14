@@ -30,11 +30,10 @@
         ...
       }:
       {
-        home = {
-          enableNixpkgsReleaseCheck = false;
-          packages = pkgs.callPackage ./packages.nix { };
-          stateVersion = "23.11";
-        };
+        home.enableNixpkgsReleaseCheck = false;
+        home.packages = import ../shared/packages.nix { inherit pkgs; };
+        home.stateVersion = "23.11";
+
         imports = [
           ../shared/home-manager.nix
         ];
@@ -51,7 +50,7 @@
   # Replace your local.dock.entries with this one
   local.dock.entries = [
     { path = "/Applications/WezTerm.app/"; }
-    { path = "/Applications/OrbStack.app/"; }
+    { path = "/Applications/Docker.app/"; }
     { path = "/Applications/Google Chrome.app/"; }
 
     { path = "/System/Applications/System Settings.app/"; }

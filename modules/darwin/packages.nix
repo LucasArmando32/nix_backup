@@ -1,11 +1,14 @@
-{ pkgs }:
+{ pkgs, ... }:
 
-with pkgs;
 let
   shared-packages = import ../shared/packages.nix { inherit pkgs; };
 in
-shared-packages
-++ [
-  dockutil
-  skhd
-]
+{
+
+  environment.systemPackages =
+    shared-packages
+    ++ (with pkgs; [
+      dockutil
+      skhd
+    ]);
+}

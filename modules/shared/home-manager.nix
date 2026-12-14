@@ -14,6 +14,7 @@
   home.sessionPath = [
     "${config.home.homeDirectory}/bin"
     "${config.home.homeDirectory}/.local/share/bin"
+    "${config.home.homeDirectory}/.local/bin"
   ];
 
   # Create skhd config file
@@ -105,19 +106,21 @@
       enable = true;
       ignores = [ "*.swp" ];
       settings = {
-        aliases = {
+        alias = {
           st = "status";
           overwrite = "commit --no-edit --amend";
-          init.defaultBranch = "main";
-          pull.rebase = true;
-          core = {
-            editor = "vim";
-            autocrlf = "input";
-          };
-          push.autosetupremote = true;
-          rebase.autoStash = true;
-          userName = fullName;
-          userEmail = email;
+        };
+        init.defaultBranch = "main";
+        pull.rebase = true;
+        core = {
+          editor = "vim";
+          autocrlf = "input";
+        };
+        push.autoSetupRemote = true;
+        rebase.autoStash = true;
+        user = {
+          name = fullName;
+          email = email;
         };
       };
       lfs = {
@@ -166,7 +169,7 @@
       # as top-level options, like the essential "IdentitiesOnly".
       extraConfig = ''
         IdentitiesOnly no
-        IdentityAgent /Users/franco/Library/Group\ Containers/2BUA8C4S2C.com.1password/t/agent.sock
+        IdentityAgent /Users/lucas/Library/Group\ Containers/2BUA8C4S2C.com.1password/t/agent.sock
       '';
     };
 
@@ -174,6 +177,7 @@
       enable = true;
       enableZshIntegration = true;
       enableBashIntegration = true;
+      options = [ "--cmd cd" ];
     };
 
     # Shared shell configuration
@@ -190,6 +194,7 @@
         diff = "difft";
         "nix-switch" = "sudo darwin-rebuild switch --flake .#aarch64-darwin";
         "dns-flush" = "sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder";
+        "claude-free" = "npx freellmapi launch";
       };
       plugins = [
         {
@@ -205,6 +210,7 @@
       ];
 
       initContent = lib.mkBefore ''
+        export PATH="$HOME/.local/bin:$PATH"
         if [[ -f /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh ]]; then
           . /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
           . /nix/var/nix/profiles/default/etc/profile.d/nix.sh
@@ -213,12 +219,14 @@
         # Remove history data we don't want to see
         export HISTIGNORE="pwd:ls:cd"
 
+        # zoxide's "doctor" false-positives under this managed shell setup
+        # (zoxide works fine); silence its startup check.
+        export _ZO_DOCTOR=0
+
         # nix shortcuts
         shell() {
             nix-shell '<nixpkgs>' -A "$1"
         }
-
-        eval "$(zoxide init zsh --cmd cd)"
       '';
     };
   };
