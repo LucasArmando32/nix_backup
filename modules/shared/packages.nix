@@ -24,7 +24,6 @@ with pkgs;
   mkcert
 
   # Software development
-  zed-editor
   vscode
   #micromamba
 
