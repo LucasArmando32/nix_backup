@@ -6,11 +6,20 @@ _:
   "docker-desktop"
   ## Terminal
   "wezterm"
-  ## Development
-  "zed"
+
+  # AI Tools
+  "claude" # Claude Desktop
+  "chatgpt"
 
   # Communication Tools
   "telegram"
+  "microsoft-teams"
+
+  # Productivity
+  "notion"
+
+  # Browser
+  "google-chrome"
 
   # Entertainment Tools
   "vlc"
