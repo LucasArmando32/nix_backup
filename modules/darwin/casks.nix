@@ -6,6 +6,8 @@ _:
   "docker-desktop"
   ## Terminal
   "wezterm"
+  ## Editor
+  "visual-studio-code"
 
   # AI Tools
   "claude" # Claude Desktop

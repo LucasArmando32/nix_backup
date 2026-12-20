@@ -50,6 +50,7 @@
   # Replace your local.dock.entries with this one
   local.dock.entries = [
     { path = "/Applications/WezTerm.app/"; }
+    { path = "/Applications/Visual Studio Code.app/"; }
     { path = "/Applications/Docker.app/"; }
     { path = "/Applications/Google Chrome.app/"; }
 

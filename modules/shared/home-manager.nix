@@ -129,6 +129,8 @@
     };
 
     neovim = {
+      withRuby = true;
+      withPython3 = true;
       enable = true;
       vimAlias = true;
       extraConfig = ''
@@ -159,11 +161,13 @@
       enable = true;
       # This will correctly populate the module's own hardcoded "Host *" block.
       # Note the values are booleans, strings, and integers as required by the module.
-      forwardAgent = false;
-      serverAliveInterval = 60;
-      controlMaster = "auto";
-      controlPath = "~/.ssh/sockets/%r@%h-%p";
-      controlPersist = "10m";
+      settings."*" = {
+        ForwardAgent = "no";
+        ServerAliveInterval = "60";
+        ControlMaster = "auto";
+        ControlPath = "~/.ssh/sockets/%r@%h-%p";
+        ControlPersist = "10m";
+      };
 
       # Part 2: Use extraConfig to inject the settings that are NOT available
       # as top-level options, like the essential "IdentitiesOnly".

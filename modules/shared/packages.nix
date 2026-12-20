@@ -24,16 +24,15 @@ with pkgs;
   mkcert
 
   # Software development
-  vscode
   #micromamba
 
   # K8s
-  kubectl
+  (lib.hiPrio kubectl) # minikube bringt ein eigenes kubectl mit; dieses hat Vorrang
   kubernetes-helm
   k9s
   kind
   minikube
   # Nix LSP
   nil
-  nixfmt-rfc-style
+  nixfmt
 ]
